@@ -1,0 +1,54 @@
+/* Fixed the background-position typo (upper center -> top center) */
+body {
+    background-image: url("C:/Users/Michał/Downloads/Projekt bez nazwy — kopia.png");
+    background-size: cover;
+    background-position: top center; 
+    margin: 0;
+    font-family: sans-serif;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 120px; /* Pushes the title down so the top-panel doesn't cover it */
+}
+
+.top-panel {
+    background-color: antiquewhite;
+    position: fixed;
+    width: 700px;
+    height: 70px;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%); /* Perfectly centers the panel */
+    border: 2px solid rgb(206, 191, 144);
+    border-radius: 50px;
+    z-index: 22;
+    padding: 0 40px; /* Gives space on the left and right edges */
+    
+    /* Flexbox settings to vertically center the <nav> */
+    display: flex;
+    align-items: center; 
+}
+
+/* This is the magic part: applying Flexbox to the nav itself */
+nav {
+    display: flex;
+    justify-content: space-between; /* Spreads the links evenly */
+    align-items: center;
+    width: 100%; /* Ensures the nav stretches across the whole top-panel */
+}
+
+/* Targeting the links directly inside the nav */
+nav a {
+    color: rgb(50, 50, 50); /* Dark text for readability */
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+    transition: color 0.3s ease; 
+}
+
+nav a:hover {
+    color: rgb(206, 191, 144); 
+}
